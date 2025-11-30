@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue – Keyara Surprise</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="asset/img/logo.png" rel="icon">
+  <link href="asset/img/fv.png" rel="apple-touch-icon">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .btn-whatsapp {
+      transition: all 0.3s ease;
+    }
+    
+    .btn-whatsapp:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+      background-size: 50px 50px;
+    }
+    
+    .product-badge {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .filter-btn {
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover {
+      background-color: #667eea;
+      color: white;
+    }
+    
+    .filter-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  
+  <!-- Header -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+          <span class="text-white font-bold text-xl">K</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          Keyara Surprise
+        </h1>
+      </div>
+      <nav>
+        <a href="index.html" class="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-semibold hover:shadow-lg transition">
+          Accueil
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-white py-20 relative">
+    <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 animate-fade-in">
+        🎁 Catalogue de Cadeaux
+      </h2>
+      <p class="text-xl md:text-2xl mb-8 opacity-90">
+        Des surprises uniques livrées partout en Côte d'Ivoire
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mb-8">
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full">
+          ✨ Personnalisables
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full">
+          🚚 Livraison rapide
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-3 rounded-full">
+          💝 Qualité premium
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="bg-white rounded-2xl shadow-xl p-6 flex flex-wrap gap-3 justify-center">
+      <button class="filter-btn active px-6 py-2 rounded-full font-semibold border-2 border-purple-600" onclick="filterProducts('tous')">
+        Tous les produits
+      </button>
+      <button class="filter-btn px-6 py-2 rounded-full font-semibold border-2 border-gray-300" onclick="filterProducts('coffrets')">
+        Coffrets
+      </button>
+      <button class="filter-btn px-6 py-2 rounded-full font-semibold border-2 border-gray-300" onclick="filterProducts('bouquets')">
+        Bouquets
+      </button>
+      <button class="filter-btn px-6 py-2 rounded-full font-semibold border-2 border-gray-300" onclick="filterProducts('occasions')">
+        Occasions spéciales
+      </button>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section id="catalogue" class="py-16 max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+      <!-- Coffrets Deluxe -->
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/3.jpg" class="w-full h-64 object-cover" alt="Coffret Deluxe" />
+          <span class="absolute top-4 right-4 product-badge text-white px-4 py-1 rounded-full text-sm font-semibold">
+            Premium
+          </span>
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Cadeau Deluxe</h4>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">
+            Coffret premium avec parfum, chocolat, carte personnalisée et accessoires élégants.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Cadeau%20Deluxe" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/4.png" class="w-full h-64 object-cover" alt="Coffret Deluxe" />
+          <span class="absolute top-4 right-4 product-badge text-white px-4 py-1 rounded-full text-sm font-semibold">
+            Premium
+          </span>
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Élégance</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Une sélection raffinée pour des moments inoubliables.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Élégance" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/6.jpg" class="w-full h-64 object-cover" alt="Coffret Prestige" />
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Prestige</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Le luxe dans un coffret soigneusement composé.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Prestige" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Bouquets -->
+      <div class="product-card bouquets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/bougetargent.png" class="w-full h-64 object-cover" alt="Bouquet d'argent" />
+          <span class="absolute top-4 right-4 product-badge text-white px-4 py-1 rounded-full text-sm font-semibold">
+            Unique
+          </span>
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Bouquet d'Argent 💰</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Bouquet original de billets arrangés avec créativité.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Bouquet%20d'argent" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card bouquets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/Rosefleur.png" class="w-full h-64 object-cover" alt="Bouquet de Roses" />
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Bouquet de Roses 🌹</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Magnifiques roses fraîches emballées avec élégance.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Bouquet%20de%20Fleurs%20Roses" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Occasions spéciales -->
+      <div class="product-card occasions bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/fetemaman.webp" class="w-full h-64 object-cover" alt="Fête des Mères" />
+          <span class="absolute top-4 right-4 product-badge text-white px-4 py-1 rounded-full text-sm font-semibold">
+            Spécial
+          </span>
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Cadeau Fête des Mères 💐</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Coffret spécial pour célébrer toutes les mamans.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Cadeau%20Fête%20des%20Mères" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card occasions bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <div class="relative">
+          <img src="Asset/img/valentincadeaux.webp" class="w-full h-64 object-cover" alt="Saint-Valentin" />
+          <span class="absolute top-4 right-4 product-badge text-white px-4 py-1 rounded-full text-sm font-semibold">
+            ❤️ Amour
+          </span>
+        </div>
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Surprise Saint-Valentin</h4>
+          <p class="text-gray-600 text-sm mb-4">
+            Cadeau romantique avec roses, chocolats et message personnalisé.
+          </p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20la%20Surprise%20Saint-Valentin" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Collections variées -->
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/1.jpg" class="w-full h-64 object-cover" alt="Collection 1" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Collection Raffinée</h4>
+          <p class="text-gray-600 text-sm mb-4">Assortiment soigné pour toutes occasions.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20la%20Collection%20Raffinée" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <!-- Produits catalogue (cat1-cat21) -->
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat1.png" class="w-full h-64 object-cover" alt="Coffret Surprise" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Surprise</h4>
+          <p class="text-gray-600 text-sm mb-4">Une surprise inoubliable.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat2.png" class="w-full h-64 object-cover" alt="Coffret Douceur" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Douceur</h4>
+          <p class="text-gray-600 text-sm mb-4">Tendresse et délicatesse.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Douceur" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat3.png" class="w-full h-64 object-cover" alt="Coffret Émotion" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Émotion</h4>
+          <p class="text-gray-600 text-sm mb-4">Pour exprimer vos sentiments.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Émotion" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat4.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Harmonie</h4>
+          <p class="text-gray-600 text-sm mb-4">L'équilibre parfait.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat5.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Bonheur</h4>
+          <p class="text-gray-600 text-sm mb-4">Pour partager la joie.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <!-- Continue with remaining products -->
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat6.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Tendresse</h4>
+          <p class="text-gray-600 text-sm mb-4">Douceur et attention.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat7.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Excellence</h4>
+          <p class="text-gray-600 text-sm mb-4">La qualité absolue.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <!-- Additional products from cat8 to cat21 -->
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat8.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Séduction</h4>
+          <p class="text-gray-600 text-sm mb-4">Charme et élégance.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat9.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Passion</h4>
+          <p class="text-gray-600 text-sm mb-4">Intense et mémorable.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat10.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Magie</h4>
+          <p class="text-gray-600 text-sm mb-4">Moments enchanteurs.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat11.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Rêve</h4>
+          <p class="text-gray-600 text-sm mb-4">Vivez l'extraordinaire.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat12.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Célébration</h4>
+          <p class="text-gray-600 text-sm mb-4">Fêtez les grands moments.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat13.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Privilège</h4>
+          <p class="text-gray-600 text-sm mb-4">Pour les moments uniques.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat14.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Joie</h4>
+          <p class="text-gray-600 text-sm mb-4">Rayonnez de bonheur.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat15.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Splendeur</h4>
+          <p class="text-gray-600 text-sm mb-4">Magnificence assurée.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card coffrets bg-white rounded-2xl shadow-lg overflow-hidden card-hover">
+        <img src="Asset/img/cat16.png" class="w-full h-64 object-cover" />
+        <div class="p-5">
+          <h4 class="text-xl font-bold text-gray-800 mb-2">Coffret Merveille</h4>
+          <p class="text-gray-600 text-sm mb-4">Éblouissant et raffiné.</p>
+          <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20ce%20coffret" 
+             target="_blank" 
+             class="btn-whatsapp block bg-green-500 text-white py-3 rounded-xl text-center font-semibold">
+            📱 Commander
+          </a>
+        </div>
+      </div>
+
+
+
+     <!-- Produit 1 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/cat18.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Coffret Cadeau Deluxe</h4>
+      <p class="mt-2 text-gray-600">Un coffret premium contenant parfum, chocolat, carte personnalisée et accessoires élégants.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 20 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Cadeau%20Deluxe" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+     <!-- Produit 1 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/cat19.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Coffret Cadeau Deluxe</h4>
+      <p class="mt-2 text-gray-600">Un coffret premium contenant parfum, chocolat, carte personnalisée et accessoires élégants.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 20 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Cadeau%20Deluxe" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+     <!-- Produit 1 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/cat20.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Coffret Cadeau Deluxe</h4>
+      <p class="mt-2 text-gray-600">Un coffret premium contenant parfum, chocolat, carte personnalisée et accessoires élégants.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 20 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Cadeau%20Deluxe" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+     <!-- Produit 1 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/cat21.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Coffret Cadeau Deluxe</h4>
+      <p class="mt-2 text-gray-600">Un coffret premium contenant parfum, chocolat, carte personnalisée et accessoires élégants.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 20 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Coffret%20Cadeau%20Deluxe" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+
+    <!-- Produit 2 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/bougetargent.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Bouquet d'argent</h4>
+      <p class="mt-2 text-gray-600">Un bouquet original composé de billets soigneusement arrangés pour marquer l'instant.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 30 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Bouquet%20d'argent" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+    <!-- Produit 3 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/Rosefleur.png" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Bouquet de Fleurs Roses</h4>
+      <p class="mt-2 text-gray-600">Magnifique bouquet de roses fraîches emballées avec élégance.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 15 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Bouquet%20de%20Fleurs%20Roses" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+    <!-- Produit 4 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/fetemaman.webp" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Cadeau Fête des Mères</h4>
+      <p class="mt-2 text-gray-600">Un coffret spécial pour remercier toutes les mamans avec amour.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 18 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20le%20Cadeau%20Fête%20des%20Mères" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+    <!-- Produit 5 -->
+    <div class="bg-white rounded-2xl shadow p-4">
+      <img src="Asset/img/valentincadeaux.webp" class="rounded-xl w-full mb-4" />
+      <h4 class="text-xl font-semibold">Surprise Saint-Valentin</h4>
+      <p class="mt-2 text-gray-600">Cadeau romantique incluant roses, chocolats et message personnalisé.</p>
+      <!-- <p class="mt-3 font-bold text-indigo-700 text-lg">Prix : 25 000 FCFA</p> -->
+      <a href="https://wa.me/2250708430731?text=Je%20veux%20commander%20la%20Surprise%20Saint-Valentin" target="_blank" class="mt-4 block bg-green-600 text-white py-2 rounded-xl text-center hover:bg-green-700">Commander via WhatsApp</a>
+    </div>
+
+  
+  </section>
+
+  <footer class="text-center py-6 bg-white mt-12 border-t">
+    <p class="text-gray-600 text-sm">Commandez et recevez votre cadeau dans toute la Côte d'Ivoire.</p>
+    <p class="mt-2 text-gray-500 text-xs">© 2025 Keyara Surprise</p>
+  </footer>
+</body>
+</html>
